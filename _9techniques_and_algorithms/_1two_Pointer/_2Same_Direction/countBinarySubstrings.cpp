@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// bruteforce
+// brute force
 int countBinarySubstrings(string s)
 {
     // Step 1: Build group sizes array

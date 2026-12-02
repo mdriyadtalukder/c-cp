@@ -17,11 +17,11 @@ void dfs(vector<vector<int>> &graph, int node, vector<int> &path, vector<vector<
     // Explore all neighbors
     for (int i = 0; i < graph[node].size(); i++)
     {
-        int neighbor = graph[node][i];
+        // int neighbor = graph[node][i];
 
-        path.push_back(neighbor);
+        path.push_back(graph[node][i]);
 
-        dfs(graph, neighbor, path, result);
+        dfs(graph, graph[node][i], path, result);
 
         path.pop_back(); // Backtracking
     }

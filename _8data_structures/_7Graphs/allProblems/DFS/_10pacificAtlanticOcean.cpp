@@ -1,7 +1,7 @@
 
 #include <bits/stdc++.h>
 using namespace std;
-
+//dfs(optimal)
 vector<vector<int>> directions = {
     {1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 

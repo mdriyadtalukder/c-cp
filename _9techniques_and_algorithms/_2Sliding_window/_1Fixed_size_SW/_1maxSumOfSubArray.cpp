@@ -1,40 +1,38 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main()
+// brute force
+double findMaxAverage(vector<int> &nums, int k)
 {
-    int arr[] = {5, 1, 8, 2, 7, 6, 1, 3};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    double maxSum = INT_MIN;
 
-    int k = 3;
-    int sum = 0, ans = 0;
+    for (int i = 0; i <= (int)nums.size() - k; i++)
+    {
+        int windowSum = 0;
+        for (int j = i; j < i + k; j++)
+        {
+            windowSum += nums[j];
+        }
+        maxSum = max(maxSum, (double)windowSum);
+    }
 
-    // First window sum
+    return maxSum / k;
+}
+
+// optimal
+double findMaxAverage(vector<int> &nums, int k)
+{
+
+    double sum = 0, ans = 0;
     for (int i = 0; i < k; i++)
     {
-        sum += arr[i];
+        sum += nums[i];
     }
-
     ans = sum;
-
-    int i = 0, j = k;
-
-    // Sliding the window
-    while (j < n)
+    for (int i = k; i < nums.size(); i++)
     {
-        sum += arr[j]; // Add next element
-        sum -= arr[i]; // Remove previous element
-
-        if (ans < sum)
-        {
-            ans = sum;
-        }
-
-        i++;
-        j++;
+        sum += nums[i] - nums[i - k];
+        ans = max(ans, sum);
     }
-
-    cout << ans << endl;
-
-    return 0;
+    return ans / k;
 }
